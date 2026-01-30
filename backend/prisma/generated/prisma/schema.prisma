@@ -1,0 +1,448 @@
+// Prisma Schema for GoalMate
+// This schema defines all database models for the application
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ====================
+// User & Authentication
+// ====================
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  avatarUrl    String?
+  isVerified   Boolean  @default(false)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // User preferences
+  preferences UserPreferences?
+
+  // Related data
+  notes               Note[]
+  tasks               Task[]
+  mealLogs            MealLog[]
+  foodItems           FoodItem[]
+  conversations       Conversation[]
+  dietGoals           DietGoals?
+  dailyNutrientTotals DailyNutrientTotal[]
+
+  @@map("users")
+}
+
+model UserPreferences {
+  id     String @id @default(cuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // AI preferences
+  aiConversationStyle String @default("balanced") // formal, casual, concise, detailed, balanced
+  aiConfirmationMode  String @default("smart") // always, never, smart
+
+  // Notification preferences
+  taskAlerts      Boolean @default(true)
+  mealReminders   Boolean @default(true)
+  dailySummary    Boolean @default(true)
+  quietHoursStart String? // HH:mm format
+  quietHoursEnd   String? // HH:mm format
+
+  // Voice preferences
+  voiceInputEnabled  Boolean @default(true)
+  voiceOutputEnabled Boolean @default(false)
+
+  // Display preferences
+  theme      String @default("system") // light, dark, system
+  dateFormat String @default("MMM d, yyyy")
+  timeFormat String @default("h:mm a") // 12-hour or 24-hour
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("user_preferences")
+}
+
+// ====================
+// Notes
+// ====================
+
+model Note {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  title    String
+  content  String
+  tags     String[] @default([])
+  category String?
+
+  isPinned   Boolean @default(false)
+  isArchived Boolean @default(false)
+
+  // AI-generated metadata
+  aiSummary  String?
+  aiEntities Json? // { people: [], places: [], topics: [] }
+
+  // Voice recording reference
+  audioUrl String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  linkedTasks Task[] @relation("NoteToTask")
+
+  @@index([userId])
+  @@index([createdAt])
+  @@map("notes")
+}
+
+// ====================
+// Tasks
+// ====================
+
+model Task {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  title       String
+  description String?
+  priority    String  @default("medium") // low, medium, high
+  status      String  @default("pending") // pending, in_progress, completed
+
+  dueDate         DateTime?
+  dueTime         String? // HH:mm format
+  isTimeSensitive Boolean   @default(false)
+
+  // Recurring tasks
+  isRecurring      Boolean @default(false)
+  recurringPattern String? // cron expression or custom format
+
+  tags String[] @default([])
+
+  // Notifications
+  notifyBefore     Int? // minutes before due time
+  notificationSent Boolean @default(false)
+
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  // Relations
+  linkedNotes Note[]    @relation("NoteToTask")
+  subtasks    Subtask[]
+
+  @@index([userId])
+  @@index([dueDate])
+  @@index([status])
+  @@map("tasks")
+}
+
+model Subtask {
+  id     String @id @default(cuid())
+  taskId String
+  task   Task   @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  title       String
+  isCompleted Boolean @default(false)
+  order       Int     @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([taskId])
+  @@map("subtasks")
+}
+
+// ====================
+// Diet & Nutrition
+// ====================
+
+model DietGoals {
+  id     String @id @default(cuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  dailyCalories      Int  @default(2000)
+  proteinGrams       Int  @default(50)
+  carbohydratesGrams Int  @default(250)
+  fatGrams           Int  @default(65)
+  fiberGrams         Int?
+  sodiumMg           Int?
+  waterMl            Int?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("diet_goals")
+}
+
+model FoodItem {
+  id     String  @id @default(cuid())
+  userId String? // null for global/shared foods
+  user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  name    String
+  brand   String?
+  barcode String? @unique
+
+  // Serving information
+  servingSize Float
+  servingUnit String
+
+  // Macronutrients (per serving)
+  calories      Float
+  protein       Float
+  carbohydrates Float
+  fat           Float
+  fiber         Float?
+  sugar         Float?
+
+  // Micronutrients (per serving)
+  sodium       Float?
+  potassium    Float?
+  cholesterol  Float?
+  saturatedFat Float?
+  transFat     Float?
+
+  // Data source
+  source    String  @default("manual") // manual, openfoodfacts, usda, web_search
+  sourceId  String? // ID from external source
+  sourceUrl String?
+
+  // Usage tracking
+  useCount   Int       @default(0)
+  lastUsedAt DateTime?
+
+  isVerified Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  // Relations
+  mealLogItems MealLogItem[]
+
+  @@index([name])
+  @@index([userId])
+  @@map("food_items")
+}
+
+model MealLog {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  mealType String // breakfast, lunch, dinner, snack
+  loggedAt DateTime @default(now())
+  notes    String?
+
+  // Aggregated totals (calculated from items)
+  totalCalories      Float @default(0)
+  totalProtein       Float @default(0)
+  totalCarbohydrates Float @default(0)
+  totalFat           Float @default(0)
+
+  // Original input for reference
+  originalInput String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  items MealLogItem[]
+
+  @@index([userId])
+  @@index([loggedAt])
+  @@map("meal_logs")
+}
+
+model MealLogItem {
+  id         String   @id @default(cuid())
+  mealLogId  String
+  mealLog    MealLog  @relation(fields: [mealLogId], references: [id], onDelete: Cascade)
+  foodItemId String
+  foodItem   FoodItem @relation(fields: [foodItemId], references: [id])
+
+  servings Float @default(1)
+
+  // Calculated values for this serving
+  calories      Float
+  protein       Float
+  carbohydrates Float
+  fat           Float
+
+  createdAt DateTime @default(now())
+
+  @@index([mealLogId])
+  @@map("meal_log_items")
+}
+
+// ====================
+// Conversations & AI
+// ====================
+
+model Conversation {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  title    String? // Auto-generated from first message
+  isActive Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  messages Message[]
+
+  @@index([userId])
+  @@index([createdAt])
+  @@map("conversations")
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  role    String // user, assistant
+  content String
+
+  // AI metadata
+  intent       String? // detected intent
+  entities     Json? // extracted entities
+  actionsTaken String[] @default([])
+  tokensUsed   Int?
+
+  // Voice input reference
+  audioUrl String?
+
+  createdAt DateTime @default(now())
+
+  @@index([conversationId])
+  @@index([createdAt])
+  @@map("messages")
+}
+
+// ====================
+// Notifications
+// ====================
+
+model Notification {
+  id     String @id @default(cuid())
+  userId String
+  type   String // task_reminder, meal_reminder, daily_summary, etc.
+  title  String
+  body   String
+  data   Json? // Additional data for the notification
+
+  scheduledFor DateTime
+  sentAt       DateTime?
+  readAt       DateTime?
+
+  status String @default("pending") // pending, sent, read, cancelled
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([scheduledFor])
+  @@index([status])
+  @@map("notifications")
+}
+
+model DailyNutrientTotal {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  date String // YYYY-MM-DD format based on user's timezone/preference
+
+  totalCalories      Float @default(0)
+  totalProtein       Float @default(0)
+  totalCarbohydrates Float @default(0)
+  totalFat           Float @default(0)
+
+  // Micronutrients
+  totalFiber        Float @default(0)
+  totalSodium       Float @default(0)
+  totalPotassium    Float @default(0)
+  totalSugar        Float @default(0)
+  totalSaturatedFat Float @default(0)
+  totalTransFat     Float @default(0)
+  totalCholesterol  Float @default(0)
+
+  waterIntakeMixed  Float @default(0) // Water from food
+  waterIntakeDirect Float @default(0) // Water logged directly
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, date])
+  @@index([userId])
+  @@index([date])
+  @@map("daily_nutrient_totals")
+}
+
+// ====================
+// Analytics
+// ====================
+
+model AnalyticsEvent {
+  id         String   @id @default(cuid())
+  userId     String
+  eventType  String // TASK_COMPLETED, NOTE_CREATED, MEAL_LOGGED, APP_OPENED, etc.
+  eventData  Json? // Contextual data (e.g., taskId, noteId, calorie count)
+  occurredAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([eventType])
+  @@index([occurredAt])
+  @@map("analytics_events")
+}
+
+model TaskAggregation {
+  id     String @id @default(cuid())
+  userId String
+  date   String // YYYY-MM-DD
+
+  tasksCompleted  Int   @default(0)
+  tasksCreated    Int   @default(0)
+  completionRate  Float @default(0)
+  productiveHours Int[] @default([]) // Array of hours (0-23) when tasks were completed
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, date])
+  @@index([userId])
+  @@index([date])
+  @@map("task_aggregations")
+}
+
+model NoteAggregation {
+  id     String @id @default(cuid())
+  userId String
+  date   String // YYYY-MM-DD
+
+  notesCreated   Int      @default(0)
+  totalWordCount Int      @default(0)
+  tagsUsed       String[] @default([])
+  categoriesUsed String[] @default([])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, date])
+  @@index([userId])
+  @@index([date])
+  @@map("note_aggregations")
+}

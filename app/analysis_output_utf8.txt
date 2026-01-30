@@ -1,0 +1,99 @@
+Analyzing app...                                                
+
+   info - Dangling library doc comment - lib\core\constants\app_constants.dart:3:1 - dangling_library_doc_comments
+   info - Dangling library doc comment - lib\core\theme\app_colors.dart:1:1 - dangling_library_doc_comments
+   info - Dangling library doc comment - lib\core\theme\app_spacing.dart:1:1 - dangling_library_doc_comments
+   info - Dangling library doc comment - lib\core\theme\app_theme.dart:1:1 - dangling_library_doc_comments
+   info - Dangling library doc comment - lib\core\theme\app_typography.dart:1:1 - dangling_library_doc_comments
+   info - Dangling library doc comment - lib\core\theme\theme.dart:1:1 - dangling_library_doc_comments
+   info - Use 'const' for final variables initialized to a constant value - lib\features\chat\providers\conversation_provider.dart:12:1 - prefer_const_declarations
+warning - Unused import: '../../../widgets/voice_recording_overlay.dart' - lib\features\chat\widgets\chat_input.dart:5:8 - unused_import
+   info - Dangling library doc comment - lib\features\dashboard\providers\dashboard_provider.dart:1:1 - dangling_library_doc_comments
+   info - Dangling library doc comment - lib\features\dashboard\screens\dashboard_screen.dart:1:1 - dangling_library_doc_comments
+warning - Unused import: '../../../widgets/voice_recording_overlay.dart' - lib\features\dashboard\screens\dashboard_screen.dart:19:8 - unused_import
+   info - Dangling library doc comment - lib\features\dashboard\widgets\daily_summary_card.dart:1:1 - dangling_library_doc_comments
+   info - Dangling library doc comment - lib\features\dashboard\widgets\quick_action_fab.dart:1:1 - dangling_library_doc_comments
+   info - Dangling library doc comment - lib\features\dashboard\widgets\recent_notes_section.dart:1:1 - dangling_library_doc_comments
+   info - Dangling library doc comment - lib\features\dashboard\widgets\streak_progress_section.dart:1:1 - dangling_library_doc_comments
+   info - Dangling library doc comment - lib\features\dashboard\widgets\todays_meals_section.dart:1:1 - dangling_library_doc_comments
+   info - Dangling library doc comment - lib\features\dashboard\widgets\upcoming_tasks_section.dart:1:1 - dangling_library_doc_comments
+   info - The file name 'NAVIGATION_INTEGRATION_EXAMPLE.dart' isn't a lower_case_with_underscores identifier - lib\features\diet\NAVIGATION_INTEGRATION_EXAMPLE.dart:1:1 - file_names
+  error - Target of URI doesn't exist: 'features/diet/screens/daily_diet_screen.dart' - lib\features\diet\NAVIGATION_INTEGRATION_EXAMPLE.dart:5:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: 'features/diet/screens/diet_goals_screen.dart' - lib\features\diet\NAVIGATION_INTEGRATION_EXAMPLE.dart:6:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: 'features/diet/screens/food_history_screen.dart' - lib\features\diet\NAVIGATION_INTEGRATION_EXAMPLE.dart:7:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: 'features/diet/screens/diet_analytics_screen.dart' - lib\features\diet\NAVIGATION_INTEGRATION_EXAMPLE.dart:8:8 - uri_does_not_exist
+  error - The name 'DailyDietScreen' isn't a class - lib\features\diet\NAVIGATION_INTEGRATION_EXAMPLE.dart:26:11 - creation_with_non_type
+  error - The name 'DailyDietScreen' isn't a class - lib\features\diet\NAVIGATION_INTEGRATION_EXAMPLE.dart:53:51 - creation_with_non_type
+  error - The name 'DailyDietScreen' isn't a class - lib\features\diet\NAVIGATION_INTEGRATION_EXAMPLE.dart:70:61 - creation_with_non_type
+  error - The name 'FoodHistoryScreen' isn't a class - lib\features\diet\NAVIGATION_INTEGRATION_EXAMPLE.dart:81:61 - creation_with_non_type
+  error - The name 'DietAnalyticsScreen' isn't a class - lib\features\diet\NAVIGATION_INTEGRATION_EXAMPLE.dart:92:61 - creation_with_non_type
+  error - The name 'DietGoalsScreen' isn't a class - lib\features\diet\NAVIGATION_INTEGRATION_EXAMPLE.dart:103:61 - creation_with_non_type
+  error - The named parameter 'isVerified' is required, but there's no corresponding argument - lib\features\diet\data\mock_diet_data.dart:27:7 - missing_required_argument
+  error - The named parameter 'updatedAt' is required, but there's no corresponding argument - lib\features\diet\data\mock_diet_data.dart:27:7 - missing_required_argument
+  error - The named parameter 'lastUsed' isn't defined - lib\features\diet\data\mock_diet_data.dart:41:9 - undefined_named_parameter
+  error - The named parameter 'isVerified' is required, but there's no corresponding argument - lib\features\diet\data\mock_diet_data.dart:44:7 - missing_required_argument
+  error - The named parameter 'updatedAt' is required, but there's no corresponding argument - lib\features\diet\data\mock_diet_data.dart:44:7 - missing_required_argument
+  error - The named parameter 'lastUsed' isn't defined - lib\features\diet\data\mock_diet_data.dart:57:9 - undefined_named_parameter
+  error - The named parameter 'isVerified' is required, but there's no corresponding argument - lib\features\diet\data\mock_diet_data.dart:60:7 - missing_required_argument
+  error - The named parameter 'updatedAt' is required, but there's no corresponding argument - lib\features\diet\data\mock_diet_data.dart:60:7 - missing_required_argument
+  error - The named parameter 'lastUsed' isn't defined - lib\features\diet\data\mock_diet_data.dart:73:9 - undefined_named_parameter
+  error - The named parameter 'isVerified' is required, but there's no corresponding argument - lib\features\diet\data\mock_diet_data.dart:76:7 - missing_required_argument
+  error - The named parameter 'updatedAt' is required, but there's no corresponding argument - lib\features\diet\data\mock_diet_data.dart:76:7 - missing_required_argument
+  error - The named parameter 'lastUsed' isn't defined - lib\features\diet\data\mock_diet_data.dart:90:9 - undefined_named_parameter
+  error - The named parameter 'isVerified' is required, but there's no corresponding argument - lib\features\diet\data\mock_diet_data.dart:93:7 - missing_required_argument
+  error - The named parameter 'updatedAt' is required, but there's no corresponding argument - lib\features\diet\data\mock_diet_data.dart:93:7 - missing_required_argument
+  error - The named parameter 'lastUsed' isn't defined - lib\features\diet\data\mock_diet_data.dart:106:9 - undefined_named_parameter
+  error - The named parameter 'createdAt' is required, but there's no corresponding argument - lib\features\diet\data\mock_diet_data.dart:116:7 - missing_required_argument
+  error - The named parameter 'updatedAt' is required, but there's no corresponding argument - lib\features\diet\data\mock_diet_data.dart:116:7 - missing_required_argument
+  error - The named parameter 'createdAt' is required, but there's no corresponding argument - lib\features\diet\data\mock_diet_data.dart:126:11 - missing_required_argument
+  error - The named parameter 'createdAt' is required, but there's no corresponding argument - lib\features\diet\data\mock_diet_data.dart:137:11 - missing_required_argument
+  error - The named parameter 'createdAt' is required, but there's no corresponding argument - lib\features\diet\data\mock_diet_data.dart:148:11 - missing_required_argument
+  error - The named parameter 'createdAt' is required, but there's no corresponding argument - lib\features\diet\data\mock_diet_data.dart:161:7 - missing_required_argument
+  error - The named parameter 'updatedAt' is required, but there's no corresponding argument - lib\features\diet\data\mock_diet_data.dart:161:7 - missing_required_argument
+  error - The named parameter 'createdAt' is required, but there's no corresponding argument - lib\features\diet\data\mock_diet_data.dart:171:11 - missing_required_argument
+  error - The named parameter 'createdAt' is required, but there's no corresponding argument - lib\features\diet\data\mock_diet_data.dart:182:11 - missing_required_argument
+  error - The named parameter 'totalCholesterol' is required, but there's no corresponding argument - lib\features\diet\data\mock_diet_data.dart:199:12 - missing_required_argument
+  error - The named parameter 'totalPotassium' is required, but there's no corresponding argument - lib\features\diet\data\mock_diet_data.dart:199:12 - missing_required_argument
+  error - The named parameter 'totalSaturatedFat' is required, but there's no corresponding argument - lib\features\diet\data\mock_diet_data.dart:199:12 - missing_required_argument
+  error - The named parameter 'totalSugar' is required, but there's no corresponding argument - lib\features\diet\data\mock_diet_data.dart:199:12 - missing_required_argument
+  error - The named parameter 'totalTransFat' is required, but there's no corresponding argument - lib\features\diet\data\mock_diet_data.dart:199:12 - missing_required_argument
+  error - The getter 'userId' isn't defined for the type 'AuthState' - lib\features\diet\providers\daily_totals_provider.dart:17:44 - undefined_getter
+   info - 'AutoDisposeAsyncNotifierProviderRef' is deprecated and shouldn't be used. will be removed in 3.0.0. Use Ref instead - lib\features\diet\providers\daily_totals_provider.g.dart:161:8 - deprecated_member_use
+  error - The getter 'userId' isn't defined for the type 'AuthState' - lib\features\diet\providers\diet_goals_provider.dart:14:44 - undefined_getter
+  error - The getter 'userId' isn't defined for the type 'AuthState' - lib\features\diet\providers\diet_goals_provider.dart:41:43 - undefined_getter
+  error - The getter 'userId' isn't defined for the type 'AuthState' - lib\features\diet\providers\food_history_provider.dart:50:43 - undefined_getter
+  error - The getter 'userId' isn't defined for the type 'AuthState' - lib\features\diet\providers\meals_provider.dart:17:44 - undefined_getter
+  error - The getter 'userId' isn't defined for the type 'AuthState' - lib\features\diet\providers\meals_provider.dart:44:43 - undefined_getter
+   info - 'AutoDisposeAsyncNotifierProviderRef' is deprecated and shouldn't be used. will be removed in 3.0.0. Use Ref instead - lib\features\diet\providers\meals_provider.g.dart:159:19 - deprecated_member_use
+warning - Unused import: '../../../widgets/voice_recording_overlay.dart' - lib\features\diet\screens\daily_diet_screen.dart:12:8 - unused_import
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\diet\screens\diet_analytics_screen.dart:273:53 - deprecated_member_use
+warning - Unused import: '../../auth/providers/auth_provider.dart' - lib\features\diet\screens\diet_goals_screen.dart:4:8 - unused_import
+warning - The value of the field '_useMacroPercentages' isn't used - lib\features\diet\screens\diet_goals_screen.dart:24:8 - unused_field
+warning - The value of the field '_sortBy' isn't used - lib\features\diet\screens\food_history_screen.dart:17:10 - unused_field
+   info - Dangling library doc comment - lib\features\navigation\bottom_nav_bar.dart:1:1 - dangling_library_doc_comments
+   info - Dangling library doc comment - lib\features\navigation\main_scaffold.dart:1:1 - dangling_library_doc_comments
+   info - Dangling library doc comment - lib\features\navigation\navigation_provider.dart:1:1 - dangling_library_doc_comments
+   info - 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre - lib\features\notes\screens\note_editor_screen.dart:154:15 - deprecated_member_use
+warning - Unused import: '../../../widgets/voice_recording_overlay.dart' - lib\features\notes\screens\notes_list_screen.dart:11:8 - unused_import
+warning - Unused import: '../../chat/providers/conversation_provider.dart' - lib\features\settings\screens\voice_settings_screen.dart:3:8 - unused_import
+   info - The import of 'package:flutter_riverpod/flutter_riverpod.dart' is unnecessary because all of the used elements are also provided by the import of 'package:riverpod_annotation/riverpod_annotation.dart' - lib\features\tasks\providers\task_filter_provider.dart:1:8 - unnecessary_import
+   info - 'AutoDisposeProviderRef' is deprecated and shouldn't be used. will be removed in 3.0.0. Use Ref instead - lib\features\tasks\providers\task_filter_provider.g.dart:23:28 - deprecated_member_use
+   info - Don't use 'BuildContext's across async gaps - lib\features\tasks\screens\task_detail_screen.dart:97:30 - use_build_context_synchronously
+   info - 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre - lib\features\tasks\screens\task_detail_screen.dart:188:17 - deprecated_member_use
+   info - 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre - lib\features\tasks\screens\task_detail_screen.dart:256:21 - deprecated_member_use
+warning - Unused import: '../models/task_model.dart' - lib\features\tasks\screens\tasks_screen.dart:3:8 - unused_import
+warning - Unused import: '../../../widgets/voice_recording_overlay.dart' - lib\features\tasks\screens\tasks_screen.dart:10:8 - unused_import
+warning - Unused import: 'dart:convert' - lib\features\tasks\services\task_service.dart:1:8 - unused_import
+warning - Unused import: 'package:intl/intl.dart' - lib\features\tasks\widgets\task_list_item.dart:3:8 - unused_import
+   info - Statements in an if should be enclosed in a block - lib\features\tasks\widgets\task_list_item.dart:21:34 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - lib\features\tasks\widgets\task_list_item.dart:22:41 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - lib\features\tasks\widgets\task_list_item.dart:23:38 - curly_braces_in_flow_control_structures
+warning - This default clause is covered by the previous cases - lib\features\tasks\widgets\task_list_view.dart:100:7 - unreachable_switch_default
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\voice_button.dart:101:59 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\voice_button.dart:123:30 - deprecated_member_use
+warning - The value of the local variable 'voiceState' isn't used - lib\widgets\voice_recording_overlay.dart:48:11 - unused_local_variable
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\voice_recording_overlay.dart:59:35 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\voice_recording_overlay.dart:76:41 - deprecated_member_use
+warning - Unused import: '../services/voice_service.dart' - lib\widgets\voice_transcription_editor.dart:3:8 - unused_import
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\voice_transcription_editor.dart:46:33 - deprecated_member_use
+
